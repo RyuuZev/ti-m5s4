@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flowchart Reverse Number</title>
+
+  <!-- Mermaid -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script>
+    mermaid.initialize({ startOnLoad: true });
+  </script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0b0c10;
+      color: white;
+      padding: 20px;
+    }
+    .box {
+      background: #1f2833;
+      padding: 15px;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+    input, button {
+      font-size: 1rem;
+      padding: 6px 8px;
+      margin-top: 5px;
+    }
+    pre {
+      background: #222;
+      color: #66fcf1;
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h2>🧩 Flowchart Program: Penjumlahan Angka yang Dibalik</h2>
+
+  <div class="mermaid">
+flowchart TD
+    A([Mulai])
+    B[/Input A, B/]
+    C["A_reversed = reverse(A)"]
+    D["B_reversed = reverse(B)"]
+    E["C = A_reversed + B_reversed"]
+    F["Hasil = reverse(C)"]
+    G[/Tampilkan hasil/]
+    H([Selesai])
+
+    A --> B --> C --> D --> E --> F --> G --> H
+  </div>
+
+  <div class="box">
+    <h3>💻 Implementasi Program di Web</h3>
+    <p>Masukkan dua angka (A dan B):</p>
+    <input id="inputAngka" type="text" placeholder="contoh: 24 1" size="30">
+    <button onclick="jalankanProgram()">Hitung</button>
+
+    <h4>Hasil:</h4>
+    <pre id="output"></pre>
+  </div>
+
+  <hr>
+  <h3>🐍 Versi Asli Kode Python</h3>
+  <pre>
+def reverse(num):
+    return int(str(num)[::-1])
+
+A, B = map(int, input().split())
+A_reversed = reverse(A)
+B_reversed = reverse(B)
+C = A_reversed + B_reversed
+print(reverse(C))
+  </pre>
+
+  <script>
+    function reverse(num) {
+      return parseInt(num.toString().split('').reverse().join(''));
+    }
+
+    function jalankanProgram() {
+      const input = document.getElementById("inputAngka").value.trim();
+      const angka = input.split(" ").map(Number);
+
+      if (angka.length !== 2 || angka.some(isNaN)) {
+        document.getElementById("output").textContent =
+          "⚠️ Masukkan dua angka dipisah spasi, contoh: 24 1";
+        return;
+      }
+
+      const [A, B] = angka;
+      const A_reversed = reverse(A);
+      const B_reversed = reverse(B);
+      const C = A_reversed + B_reversed;
+      const hasil = reverse(C);
+
+      document.getElementById("output").textContent =
+        `A = ${A}\nB = ${B}\nA_reversed = ${A_reversed}\nB_reversed = ${B_reversed}\nC = ${C}\nHasil akhir = ${hasil}`;
+    }
+  </script>
+</body>
+</html>
